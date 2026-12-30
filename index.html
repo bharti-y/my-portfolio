@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharti - Frontend Developer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#15051f;color:white}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 8%}
+.logo{font-size:32px;font-weight:bold}.logo span{color:#ec4899}
+nav a{color:white;text-decoration:none;margin-left:25px}
+.hire{border:1px solid #ec4899;padding:10px 18px;border-radius:25px;color:#f9a8d4}
+.hero{display:flex;justify-content:space-between;align-items:center;padding:60px 8%;flex-wrap:wrap;gap:40px}
+.badge{border:1px solid #8b5cf6;padding:8px 14px;border-radius:20px;color:#f9a8d4;display:inline-block}
+h1{font-size:80px;color:transparent;margin:10px 0;background:linear-gradient(90deg,#ec4899,#a855f7);}
+h2{font-size:34px}h2 span{color:#ec4899}
+p{color:#cbd5e1;line-height:1.6;max-width:500px;margin:20px 0}
+.btn{background:linear-gradient(90deg,#ec4899,#8b5cf6);;color:white;padding:14px 24px;border-radius:30px;text-decoration:none;display:inline-block;margin-right:10px}
+.btn2{border:1px solid #ec4899;;color:white;padding:14px 24px;border-radius:30px;text-decoration:none}
+.photo{width:320px;height:320px;border:3px solid #ec4899;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#f9a8d4;box-shadow:0 0 45px #a855f7;text-align:center}
+.skills{padding:20px 8%}
+.skills span{display:inline-block;background:#2a0a3d;border:1px solid #7e22ce;padding:12px 20px;border-radius:12px;margin:6px}
+section{padding:50px 8%}
+.card{background:#2a0a3d;padding:20px;border-radius:1px solid #581c87}
+input,textarea{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:none}
+button{background:linear-gradient(90deg,#ec4899,#8b5cf6):white;padding:13px 24px;border:none;border-radius:25px;cursor:pointer}
+@media(max-width:700px){h1{font-size:52px}nav a{margin-left:12px;font-size:14px}.hire{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Bharti<span>.</span></div>
+  <div>
+    <a href="#about">About</a><a href="#skills">Skills</a>
+    <a href="#projects">Projects</a><a href="#contact">Contact</a>
+    <a href="#contact" class="hire">Hire Me</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div>
+    <span class="badge">● Available for freelance & internships</span>
+    <p>Namaste, mera naam hai</p>
+    <h1>Bharti</h1>
+    <h2>Frontend <span id="typing"></span></h2>
+    <p>Main clean, responsive aur user-friendly websites banati hu using HTML, CSS aur JavaScript.</p>
+    <a href="#projects" class="btn">Mere Projects Dekho →</a>
+    <a href="#contact" class="btn2">Contact Karo</a>
+  </div>
+  <div class="photo">Your Photo<br>300 × 300</div>
+</div>
+
+<div class="skills" id="skills">
+  <p>My Skills</p>
+  <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span>
+</div>
+
+<section id="about"><h2>About <span>Me</span></h2>
+<p>Main Jaipur se hu aur frontend developer banna chahti hu. Roz practice karke apni skill strong kar rahi hu.</p></section>
+
+<section id="projects"><h2>My <span>Projects</span></h2>
+<div class="card"><h3>Login Form</h3><p>HTML, CSS, JavaScript se validation wala form.</p></div>
+<div class="card"><h3>To-Do App</h3><p>Task add aur delete karne wala app.</p></div>
+<div class="card"><h3>Portfolio</h3><p>Ye wali website.</p></div>
+</section>
+
+<section id="contact"><h2>Contact <span>Karo</span></h2>
+<form onsubmit="sendMsg(event)">
+<input placeholder="Tumhara Naam" required>
+<input type="email" placeholder="Email" required>
+<textarea placeholder="Message" required></textarea>
+<button>Bhejo</button>
+</form></section>
+
+<script>
+let words=["Developer","Designer","Coder"],i=0,j=0,del=false;
+function type(){
+  let w=words[i];
+  document.getElementById("typing").textContent=w.slice(0,j);
+  if(!del){j++; if(j>w.length){del=true; setTimeout(type,1000); return;}}
+  else{j--; if(j==0){del=false; i=(i+1)%words.length;}}
+  setTimeout(type, del?50:120);
+}
+type();
+function sendMsg(e){e.preventDefault(); alert("Message bhej diya gaya!");}
+</script>
+</body>
+</html>
